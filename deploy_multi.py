@@ -298,16 +298,3 @@ if __name__ == "__main__":
     )
     if dist.is_initialized():
         dist.destroy_process_group()
-
-# shizhengpt-7b: /media/data3/huangjunj/pretrained_models/FreedomIntelligence/ShizhenGPT-7B-LLM
-# shizhengpt-32b: /media/data3/huangjunj/pretrained_models/FreedomIntelligence/ShizhenGPT-32B-LLM (in node 22)
-# my-4b: /media/data3/huangjunj/LlamaFactory/saves/TCM-VL-4B-Agentic
-# my-9b: /media/data3/huangjunj/LlamaFactory/saves/TCM-VL-9B-Agentic
-
-# CUDA_VISIBLE_DEVICES=0 accelerate launch --num_processes 1 deploy_multi.py
-# CUDA_VISIBLE_DEVICES=0 ./run.sh --batch_size 8
-# 在 A6000 上进行 4B 试验，bsz 开到 32 的情况下 VRAM 最大占用约 28G，大约 6 分钟一个 batch。按照这种速度计算 8 卡集群一小时大约可以处理 2500 例。
-# 4B：在 RTX3090 上 bsz 16 在后期 VRAM 很极限。设置为 12 比较合适。4 卡的情况下 2500 例跑了 3h 7min。
-# 9B：在 A6000 上 bsz 20 比较合适，VRAM 占用 46-47G。2 卡的情况下 2500 例跑了 4h 56min。
-
-# 9b：使用 nothink 系列模板可以稳定输出。但 4b 因为训练比较混乱，所以考虑其他方法。
